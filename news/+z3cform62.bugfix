@@ -1,0 +1,1 @@
+Fix `AttributeError: property 'selectedItems' of 'TaxonomySelectWidget' object has no setter` with z3c.form 6.2, where `OrderedSelectWidget.selectedItems` and `notselectedItems` are read-only properties. The widget no longer assigns them; the base class provides both in every supported z3c.form version. @petschki
