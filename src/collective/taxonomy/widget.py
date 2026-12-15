@@ -39,12 +39,10 @@ class TaxonomySelectWidget(OrderedSelectWidget):
     def update(self):
         """See z3c.form.interfaces.IWidget."""
         super().update()
+        # the base class provides ``selectedItems`` and ``notselectedItems``:
+        # as attributes set in ``update()``, since z3c.form 6.2 as read-only
+        # properties
         self.items = self._get_items()
-        self.selectedItems = [
-            self.getItem(self.terms.getTermByToken(token), count)
-            for count, token in enumerate(self.value)
-        ]
-        self.notselectedItems = self.deselect()
 
 
 @zope.component.adapter(zope.schema.interfaces.ISequence, interfaces.IFormLayer)
