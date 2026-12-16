@@ -14,9 +14,9 @@ const ROBOT_HEADERS = { Accept: 'text/xml', 'content-type': 'text/xml' };
 // baseline between tests via RobotRemote.
 const TESTING_LAYER = 'collective.taxonomy.testing.ACCEPTANCE_TESTING';
 
-const SETUP_BODY = `<?xml version="1.0"?><methodCall><methodName>run_keyword</methodName><params><param><value><string>remote_zodb_setup</string></value></param><param><value><array><data><value><string>${TESTING_LAYER}</string></value></data></array></value></param></params></methodCall>`;
-
-const TEARDOWN_BODY = `<?xml version="1.0"?><methodCall><methodName>run_keyword</methodName><params><param><value><string>remote_zodb_teardown</string></value></param><param><value><array><data><value><string>${TESTING_LAYER}</string></value></data></array></value></param></params></methodCall>`;
+function keywordBody(keyword: string, layer: string) {
+  return `<?xml version="1.0"?><methodCall><methodName>run_keyword</methodName><params><param><value><string>${keyword}</string></value></param><param><value><array><data><value><string>${layer}</string></value></data></array></value></param></params></methodCall>`;
+}
 
 async function callRobotRemote(
   request: APIRequestContext,
@@ -41,15 +41,25 @@ async function callRobotRemote(
 export async function setup(
   requestOrPage: APIRequestContext | Page,
   apiURL: string = getApiURL(),
+  layer: string = TESTING_LAYER,
 ) {
   const request = getRequestContext(requestOrPage);
-  return callRobotRemote(request, apiURL, SETUP_BODY);
+  return callRobotRemote(
+    request,
+    apiURL,
+    keywordBody('remote_zodb_setup', layer),
+  );
 }
 
 export async function teardown(
   requestOrPage: APIRequestContext | Page,
   apiURL: string = getApiURL(),
+  layer: string = TESTING_LAYER,
 ) {
   const request = getRequestContext(requestOrPage);
-  return callRobotRemote(request, apiURL, TEARDOWN_BODY);
+  return callRobotRemote(
+    request,
+    apiURL,
+    keywordBody('remote_zodb_teardown', layer),
+  );
 }

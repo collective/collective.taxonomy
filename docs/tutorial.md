@@ -35,7 +35,7 @@ This is the final result of our categories, hit "Submit" when you have the same.
 
 ### Enable behavior
 After this configuration we have a new field ready to be added to our content type, but we still need to associate both.
-To do this, let's go to the [Dexterity Content Types](http://localhost:8080/Plone/@@dexterity-types) configuration:
+To do this, let's go to the [Content Types](http://localhost:8080/Plone/@@dexterity-types) configuration:
 ![Enable behavior 001](./img/enable-behavior-001.png "enable-behavior-001")
 
 Open the content type we want to associate with our taxonomy (in this case "News Item"):
@@ -68,7 +68,7 @@ Then [inside this folder](http://localhost:8080/Plone/portfolio) let's add some 
 And our taxonomy is in the "Categorization" tab:
 ![Create portfolio data 005](./img/create-portfolio-data-005.png "create-portfolio-data-005")
 
-To add a Category, select the item and click on the arrow button, "→" in Plone 6 ("↓" in the older screenshot below). You can add more than one category:
+To add a Category, select the item and click on the arrow button "→". You can add more than one category:
 ![Create portfolio data 006](./img/create-portfolio-data-006.png "create-portfolio-data-006")
 
 Add as many items as needed.
@@ -104,7 +104,7 @@ class Portfolio(BrowserView):
                 "title": k.rsplit("␟", 1)[1],
                 "class": "selected" if k == self.filter_id else None,
             }
-            for k in dict(self.data).keys()
+            for k in dict(self.data)
             if (self.filter_id is None and k.count("␟") == 1)
             or self.filter_id == k.rsplit("␟", 1)[0]
         ]
