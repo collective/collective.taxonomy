@@ -1,0 +1,1 @@
+Retake the tutorial screenshots and the README preview on Plone 6.2, with Playwright scripts that can repeat it (`make docs-backend-start` and `make docs-screenshots`). @petschki

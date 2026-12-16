@@ -149,6 +149,17 @@ acceptance-test: ## Run the acceptance tests in interactive (UI) mode
 ci-acceptance-test: ## Run the acceptance tests headless, as CI does
 	$(MAKE) -C resources ci-acceptance-test
 
+# Screenshots of docs/tutorial.md and the README preview (Playwright, in
+# resources/acceptance/docs)
+.PHONY: docs-backend-start
+docs-backend-start: $(VENV_FOLDER) ## Start the Plone fixture for the tutorial screenshots on localhost:55001
+	@echo "$(GREEN)==> Start the tutorial backend$(RESET)"
+	@PYTHONPATH=resources/acceptance/docs ZSERVER_HOST=127.0.0.1 ZSERVER_PORT=55001 $(BIN_FOLDER)/robot-server tutorial_backend.TUTORIAL
+
+.PHONY: docs-screenshots
+docs-screenshots: ## Retake docs/img and the README preview (needs docs-backend-start)
+	$(MAKE) -C resources docs-screenshots
+
 ## Add bobtemplates features (check bobtemplates.plone's documentation to get the list of available features)
 add: $(VENV_FOLDER)
 	@uvx plonecli add $(filter-out $@,$(MAKECMDGOALS))

@@ -291,6 +291,16 @@ make acceptance-test                   # Playwright in UI mode
 make ci-acceptance-test                # headless, as CI runs it
 ```
 
+### Tutorial screenshots and README preview
+
+Playwright scripts walk through `docs/tutorial.md` and retake its screenshots in `docs/img`, and record `images/edit_taxonomy_data.gif` (this one needs `ffmpeg`):
+
+```shell
+make docs-backend-start                # in its own terminal: an empty site on localhost:55001
+make -C resources install-acceptance   # once: download the Chromium build Playwright uses
+make docs-screenshots
+```
+
 ## Existing work
 
 In 2010, Rok Garbas <rok@garbas.si> reimplemented and extended prior work by [Seantis](https://www.seantis.ch/) and released [collective.vdexvocabulary](https://pypi.org/project/collective.vdexvocabulary). This package allows you to configure and populate vocabulary components from a VDEX-specification. The package supports flat vocabularies only, and support for multiple languages takes a different approach (vocabularies are returned in an already translated form). Note that vocabularies are loaded in a read-only mode, although it's been proposed that vocabularies might be edited through-the-web.
