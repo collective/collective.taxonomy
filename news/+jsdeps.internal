@@ -1,0 +1,1 @@
+Update the npm development dependencies to fix all open security alerts and remove unused ones. The JS tooling now needs Node.js 20.19, 22.12 or newer. @petschki
