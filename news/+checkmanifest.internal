@@ -1,1 +1,0 @@
-Configure check-manifest for the files that the sdist leaves out on purpose, so the check of `make release` passes again. @petschki

@@ -9,6 +9,19 @@
 
 <!-- towncrier release notes start -->
 
+## 4.2.0 (2026-12-16)
+
+
+### Bugfix
+
+- Fix `AttributeError: property 'selectedItems' of 'TaxonomySelectWidget' object has no setter` with z3c.form 6.2, where `OrderedSelectWidget.selectedItems` and `notselectedItems` are read-only properties. The widget no longer assigns them; the base class provides both in every supported z3c.form version. @petschki 
+
+
+### Internal
+
+- Align the package with the cookieplone-templates boilerplate: packaging moves from `setup.py` to `pyproject.toml` (hatchling), development uses `make` with uv and mxdev instead of tox, plone/meta and pre-commit are gone, the code is formatted and linted with ruff, and README, CHANGES and LICENSE are now Markdown (`CHANGELOG.md`). The tests move to a top-level `tests/` package run by pytest, and Playwright replaces Cypress and Robot Framework for the acceptance tests. `ROBOT_TESTING` and `E2E_TESTING` in `collective.taxonomy.testing` are now aliases of `ACCEPTANCE_TESTING`; new test code should use `ACCEPTANCE_TESTING`. @ericof [#224](https://github.com/collective/collective.taxonomy/issues/224)
+- Configure check-manifest for the files that the sdist leaves out on purpose, so the check of `make release` passes again. @petschki 
+
 ## 4.1.1 (2026-11-18)
 
 ### New features

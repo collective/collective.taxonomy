@@ -1,6 +1,6 @@
 """Init and utils."""
 
-__version__ = "4.1.2.dev0"
+__version__ = "4.2.0"
 
 PACKAGE_NAME = "collective.taxonomy"
 
