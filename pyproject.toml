@@ -4,7 +4,7 @@ dynamic = ["version", "readme"]
 description = "Create, edit and use hierarchical taxonomies in Plone!"
 license = "GPL-2.0-or-later"
 license-files = ["LICENSE.md", "LICENSE.GPL"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     { name = "Bo Simonsen", email = "bo@headnet.dk" },
     { name = "Malthe Borch", email = "mborch@gmail.com" },
@@ -25,7 +25,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -170,7 +169,7 @@ name = "Tests"
 showcontent = true
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 88
 fix = true
 lint.select = [

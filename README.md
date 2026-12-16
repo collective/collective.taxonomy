@@ -152,7 +152,7 @@ pip install collective.taxonomy
 
 collective.taxonomy version `4.x`
 
-- Plone 6.2 (Python 3.10 – 3.14)
+- Plone 6.2 (Python 3.11 – 3.14)
 
 collective.taxonomy version `3.x`
 
