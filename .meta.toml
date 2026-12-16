@@ -10,7 +10,7 @@ codespell_skip = "*.js,*.min.js,*.js.map,*.min.css.map,*.svg,*.lock,*.yaml,*.jso
 dependencies_ignores = "['zest.pocompile','zestreleaser.towncrier', 'zest.releaser', 'Products.PluginIndexes']"
 
 [tox]
-test_matrix = {"6.2" = ["*"]}
+test_matrix = {"6.2" = ["3.14", "3.13", "3.12", "3.11"]}
 
 [gitignore]
 extra_lines = """
