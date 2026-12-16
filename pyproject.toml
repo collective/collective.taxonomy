@@ -234,3 +234,20 @@ omit = [
 
 [tool.zest-releaser]
 python-file-with-version = "src/collective/taxonomy/__init__.py"
+
+[tool.check-manifest]
+# Files that the include list of the sdist leaves out on purpose.
+ignore = [
+  ".editorconfig",
+  ".flake8",
+  ".vscode/**",
+  "Makefile",
+  "bobtemplate.cfg",
+  "docs/**",
+  "images/**",
+  "instance.yaml",
+  "mx.ini",
+  "news/**",
+  "resources/**",
+  "scripts/**",
+]
